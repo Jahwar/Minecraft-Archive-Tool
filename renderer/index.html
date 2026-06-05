@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minecraft Backup Tool</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header Navigation -->
+    <header class="app-header">
+      <div class="brand">
+        <svg class="brand-logo" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+          <line x1="12" y1="22.08" x2="12" y2="12"></line>
+        </svg>
+        <h1>Minecraft Archive</h1>
+      </div>
+      <nav class="nav-tabs">
+        <button class="tab-btn active" id="tab-worlds" data-tab="worlds-view">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12h20M20 12a8 8 0 1 0-16 0m16 0a8 8 0 1 0-16 0m0 0a8 8 0 1 0 16 0"/></svg>
+          Worlds
+        </button>
+        <button class="tab-btn" id="tab-backups" data-tab="backups-view">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          Backups
+        </button>
+        <button class="tab-btn" id="tab-settings" data-tab="settings-view">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          Settings
+        </button>
+      </nav>
+    </header>
+
+    <!-- Main Content Panels -->
+    <main class="app-main">
+      
+      <!-- Worlds View -->
+      <section id="worlds-view" class="tab-panel active">
+        <div class="panel-header">
+          <h2>Select a World</h2>
+          <p class="panel-subtitle">Choose a local Minecraft world to backup</p>
+        </div>
+        
+        <div class="worlds-grid" id="worlds-grid">
+          <!-- Populated dynamically via JS -->
+          <div class="loading-placeholder">Scanning worlds folder...</div>
+        </div>
+      </section>
+
+      <!-- Backups View -->
+      <section id="backups-view" class="tab-panel">
+        <div class="panel-header">
+          <div class="header-text-group">
+            <h2>Saved Backups</h2>
+            <p class="panel-subtitle">Manage, duplicate, or delete your saved backups</p>
+          </div>
+          <button class="secondary-btn" id="open-backups-folder-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Open Backups Folder
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="backups-table">
+            <thead>
+              <tr>
+                <th>World Name</th>
+                <th>Saved Date & Time</th>
+                <th>Size</th>
+                <th class="actions-col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="backups-table-body">
+              <!-- Populated dynamically via JS -->
+              <tr>
+                <td colspan="4" class="empty-table">No backups created yet.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Settings View -->
+      <section id="settings-view" class="tab-panel">
+        <div class="panel-header">
+          <h2>Application Settings</h2>
+          <p class="panel-subtitle">Configure source and destination directories</p>
+        </div>
+
+        <div class="settings-form">
+          <div class="form-group">
+            <label for="worlds-path-input">Minecraft Worlds Folder (Saves)</label>
+            <div class="input-with-browse">
+              <input type="text" id="worlds-path-input" readonly placeholder="Default worlds directory">
+              <button class="secondary-btn" id="browse-worlds-btn">Browse</button>
+            </div>
+            <small class="helper-text">This folder contains your level.dat files. Standard location is AppData\Roaming\.minecraft\saves</small>
+          </div>
+
+          <div class="form-group">
+            <label for="backups-path-input">Backup Location</label>
+            <div class="input-with-browse">
+              <input type="text" id="backups-path-input" readonly placeholder="Default backups directory">
+              <button class="secondary-btn" id="browse-backups-btn">Browse</button>
+            </div>
+            <small class="helper-text">This is where your world copies will be securely stored.</small>
+          </div>
+
+          <div class="form-actions">
+            <button class="primary-btn" id="save-settings-btn">Save Configurations</button>
+            <button class="secondary-btn" id="reset-settings-btn">Use Defaults</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Interactive Copy Progress Overlay / Status Modal -->
+    <div id="progress-modal" class="modal-overlay">
+      <div class="modal-card">
+        <div class="progress-animation">
+          <div class="spinner-ring"></div>
+          <div class="inner-pulse"></div>
+          <div class="percentage-display" id="progress-percent">0%</div>
+        </div>
+        <h3 class="modal-title" id="progress-title">Creating Backup</h3>
+        <p class="modal-description" id="progress-description">Analyzing files...</p>
+        
+        <div class="progress-bar-container">
+          <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+        
+        <div class="file-path-display" id="progress-file">Preparing...</div>
+      </div>
+    </div>
+
+    <!-- Alert / Toast System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Confirmation Dialog -->
+    <div id="confirm-modal" class="modal-overlay">
+      <div class="modal-card confirmation-card">
+        <div class="confirm-icon delete-alert-icon">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M10 11v6M14 11v6"/></svg>
+        </div>
+        <h3 class="modal-title">Delete Backup?</h3>
+        <p class="modal-description">This action is permanent. The backup folder and all its contents will be completely removed.</p>
+        <div class="modal-actions">
+          <button class="secondary-btn" id="confirm-cancel-btn">Cancel</button>
+          <button class="danger-btn" id="confirm-delete-btn">Yes, Delete</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Restore Backup Modal -->
+    <div id="restore-modal" class="modal-overlay">
+      <div class="modal-card restore-card">
+        <div class="confirm-icon restore-icon-container">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8m0 0V3m0 5h5"/></svg>
+        </div>
+        <h3 class="modal-title">Restore Backup</h3>
+        <p class="modal-description" id="restore-backup-details">Restore "WorldName" from Date</p>
+        
+        <div class="restore-options">
+          <label class="restore-option-card active" id="option-overwrite-label">
+            <input type="radio" name="restore-type" id="restore-type-overwrite" value="overwrite" checked>
+            <div class="option-card-content">
+              <div class="option-card-title">Overwrite Existing World</div>
+              <div class="option-card-desc">Replace the current world folder. Existing files will be overwritten.</div>
+            </div>
+          </label>
+          
+          <label class="restore-option-card" id="option-new-label">
+            <input type="radio" name="restore-type" id="restore-type-new" value="new">
+            <div class="option-card-content">
+              <div class="option-card-title">Create a New World</div>
+              <div class="option-card-desc">Restore to a separate world folder. Safe and doesn't touch existing saves.</div>
+            </div>
+          </label>
+        </div>
+        
+        <div class="form-group restore-new-name-group" id="restore-new-name-group" style="display: none;">
+          <label for="restore-new-name-input">New World Folder Name</label>
+          <input type="text" id="restore-new-name-input" placeholder="Enter folder name...">
+          <small class="helper-text error-text" id="restore-name-error" style="display: none; color: var(--color-danger);"></small>
+        </div>
+        
+        <div class="modal-actions">
+          <button class="secondary-btn" id="restore-cancel-btn">Cancel</button>
+          <button class="primary-btn" id="restore-submit-btn">Restore Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

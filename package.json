@@ -1,0 +1,21 @@
+{
+  "name": "minecraft-archive-tool",
+  "version": "1.0.0",
+  "description": "A beautiful desktop utility to manage, duplicate, and delete Minecraft world backups.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-packager . \"Minecraft Backup Tool\" --platform=win32 --arch=x64 --out=dist --overwrite"
+  },
+  "keywords": [
+    "minecraft",
+    "backup",
+    "electron"
+  ],
+  "author": "Melisa",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-packager": "^17.1.2"
+  }
+}
